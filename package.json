@@ -1,0 +1,10 @@
+{
+  "name": "kaprika",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "env": "node tools/build-env.mjs",
+    "images": "node tools/fetch-images.mjs"
+  }
+}

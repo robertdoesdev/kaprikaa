@@ -1,0 +1,3 @@
+-- KAPRIKA uses Supabase for authentication only.
+-- Supabase manages auth.users itself, so there is nothing to run for this version.
+-- Marketplace data lives in the browser. See README.md, "Production integration".
