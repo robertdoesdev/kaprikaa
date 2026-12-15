@@ -1,0 +1,134 @@
+/* Home hero: centred headline ringed by round photographs. */
+.hero { position: relative; padding: clamp(3rem, 8vw, 7rem) 0; text-align: center; overflow: hidden; }
+.hero-copy { position: relative; max-width: 540px; margin-inline: auto; z-index: 1; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+.hero .lead { margin-inline: auto; }
+.hero .actions { justify-content: center; margin-top: 1.5rem; }
+.bubble { position: absolute; margin: 0; width: clamp(110px, 11vw, 160px); }
+.bubble img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.bubble a { display: block; margin-top: -1.1rem; position: relative; text-decoration: none; }
+.bubble span { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 999px; background: var(--white); box-shadow: var(--shadow); color: var(--ink); font-weight: 700; font-size: 0.85rem; }
+.bubble-1 { left: 3%; top: 8%; }
+.bubble-2 { left: 8%; top: 39%; }
+.bubble-3 { left: 2%; top: 68%; }
+.bubble-4 { right: 3%; top: 8%; }
+.bubble-5 { right: 8%; top: 39%; }
+.bubble-6 { right: 2%; top: 68%; }
+
+.circles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.2rem; list-style: none; padding: 0; margin: 0; text-align: center; }
+.circles a { display: block; color: var(--ink); text-decoration: none; }
+.circles img { width: 100%; max-width: 128px; margin: 0 auto 0.6rem; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.circles small { display: block; color: var(--muted); }
+
+.steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 2rem; list-style: none; padding: 0; margin: 2rem 0 0; counter-reset: step; }
+.steps-grid li { border-top: 2px solid currentColor; padding-top: 1rem; counter-increment: step; }
+.steps-grid li::before { content: counter(step); display: block; font-size: 2rem; font-weight: 800; color: var(--gold); }
+.section:not(.section-dark) .steps-grid li::before { color: var(--orange-dark); }
+
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.split img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 22px; }
+.prose { max-width: 70ch; }
+.prose h2 { margin-top: 2rem; font-size: 1.4rem; }
+.prose li { margin-bottom: 0.4rem; }
+
+.searchbar { display: flex; gap: 0.6rem; margin-bottom: 1rem; }
+.searchbar input { border-radius: 999px; padding-inline: 1.3rem; }
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.8rem; margin: 1rem 0 1.2rem; }
+.filters label { display: block; font-size: 0.85rem; font-weight: 700; margin-bottom: 0.2rem; }
+.results-bar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+
+/* Listing detail: photo, action panel and story. On phones the action panel comes right after the photo. */
+.detail { display: grid; grid-template-columns: minmax(0, 1fr) 370px; grid-template-areas: "title title" "photos side" "body side"; grid-template-rows: auto auto 1fr; column-gap: 2.5rem; row-gap: 0.5rem; align-items: start; padding-block: 1.5rem 3rem; }
+.detail > h1 { grid-area: title; margin: 0 0 1rem; }
+.detail-photos { grid-area: photos; min-width: 0; }
+.detail-body { grid-area: body; min-width: 0; }
+.detail-side { grid-area: side; grid-row: 2 / 4; position: sticky; top: 90px; }
+.detail-photo { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 20px; }
+.thumbs { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.thumbs img { width: 90px; height: 70px; object-fit: cover; border-radius: var(--radius-small); }
+.detail-section { padding-block: 1.4rem; border-bottom: 1px solid var(--line); }
+.detail-section h2 { font-size: 1.3rem; }
+.figure-large { font-size: 2rem; font-weight: 800; margin: 0; }
+.pre { white-space: pre-line; }
+
+.auth { max-width: 460px; margin: 2.5rem auto 4rem; }
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 1rem; }
+.achievement { padding: 1.1rem; border: 1px solid var(--line); border-radius: var(--radius); }
+.achievement > .icon { width: 36px; height: 36px; color: #cfc4ba; }
+.achievement.earned { background: var(--orange-soft); border-color: #f6c58d; }
+.achievement.earned > .icon { color: var(--orange-dark); }
+
+@media (max-width: 1100px) {
+  .bubble { position: static; width: auto; }
+  .hero { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; padding-inline: 1.25rem; }
+  .hero-copy { grid-column: 1 / -1; grid-row: 1; margin-bottom: 1.5rem; }
+  .bubble a { display: none; }
+}
+@media (max-width: 900px) {
+  .detail { grid-template-columns: minmax(0, 1fr); grid-template-areas: "title" "photos" "side" "body"; grid-template-rows: auto; row-gap: 1rem; }
+  .detail-side { grid-row: auto; position: static; }
+  .split { grid-template-columns: 1fr; }
+  .circles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .hero { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .circles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .searchbar { flex-direction: column; }
+}
+
+/* Landing page. */
+.landing-hero { padding: clamp(2rem, 5vw, 4rem) 0 0; text-align: center; overflow-x: clip; overflow-y: visible; background: var(--white); }
+.landing-hero h1 { font-size: clamp(2.3rem, 6.5vw, 4.4rem); max-width: 14ch; margin-inline: auto; }
+.landing-hero .lead { margin-inline: auto; }
+.landing-hero .actions { justify-content: center; margin-top: 1.4rem; }
+.button-dark { background: var(--forest); border-color: var(--forest); color: var(--white); }
+.button-dark:hover { background: var(--brand-dark); border-color: var(--brand-dark); color: var(--white); }
+.button-light { background: transparent; border-color: var(--white); color: var(--white); }
+.button-light:hover { background: var(--white); border-color: var(--white); color: var(--forest); }
+
+.statement { background: var(--white); padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5.5rem); text-align: center; }
+.statement-kicker { font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.8rem; color: var(--orange-text); }
+.statement-text { margin: 0.5rem 0 1.2rem; font-weight: 900; line-height: 0.95; letter-spacing: -0.03em; font-size: clamp(2.6rem, 11vw, 6.5rem); color: var(--forest); }
+.statement-text span { display: block; }
+.statement-text .orange { color: var(--orange); }
+.statement-sub { max-width: 50ch; margin: 0 auto 1.5rem; color: var(--muted); }
+
+.section-grey { background: #f1f3f1; }
+.steps-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+.numbered { list-style: none; margin: 1.5rem 0; padding: 0; }
+.numbered li { display: flex; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid #dfe4e0; }
+.numbered li > span { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 1px solid #b9c3bb; border-radius: 50%; font-weight: 700; }
+.numbered h3 { margin-bottom: 0.2rem; }
+.numbered p { margin: 0; color: var(--muted); }
+.preview-note { margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; background: var(--brand-soft); border-color: #bfe0c8; }
+.preview-note p { margin: 0; }
+@media (max-width: 900px) {
+  .steps-split { grid-template-columns: 1fr; }
+  }
+@media (max-width: 560px) {
+        .landing-hero .actions .button, .statement .actions .button { flex: 1 1 140px; }
+}
+
+/* Continuous image carousel on an arch. The tiles are placed by script (see marquee() in site.js). */
+.marquee { --tw: clamp(170px, 19.8vw, 270px); position: relative; overflow-x: clip; overflow-y: visible; margin-top: clamp(1.8rem, 4vw, 3rem); height: calc(var(--tw) * 1.2 + var(--tw) * 0.62 + 1rem); }
+.marquee-track { position: absolute; inset: 0; }
+.marquee-item { position: absolute; left: 50%; top: 0.4rem; width: var(--tw); margin-left: calc(var(--tw) / -2); aspect-ratio: 5 / 6; border-radius: calc(var(--tw) * 0.2) calc(var(--tw) * 0.2) calc(var(--tw) * 0.2) calc(var(--tw) * 0.2); overflow: hidden; background: var(--brand-soft); box-shadow: var(--shadow); will-change: transform; transform-origin: 50% 100%; }
+.marquee-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 560px) { .marquee { --tw: 50vw; } }
+
+/* Phone with a recording of the real site */
+.phone-wrap { background: #c9ee9d; border-radius: 6px; padding: clamp(1.5rem, 4vw, 2.5rem) 0; display: flex; justify-content: center; }
+.device { position: relative; width: min(250px, 68%); aspect-ratio: 9 / 19.2; padding: 9px; border-radius: 42px; background: linear-gradient(145deg, #4b5350, #1c211f 40%, #343b38); box-shadow: 0 0 0 1.5px #8a938e inset, 0 0 0 1px #11161400, 0 26px 40px -14px rgba(10, 40, 22, 0.55), 0 8px 14px -6px rgba(10, 40, 22, 0.35); }
+.device-screen { position: relative; width: 100%; height: 100%; border-radius: 34px; overflow: hidden; background: #fff; padding-top: 36px; border: 3px solid #050706; box-sizing: border-box; isolation: isolate; }
+.device-screen video { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+.device-island { position: absolute; top: 9px; left: 50%; width: 30%; height: 20px; transform: translateX(-50%); background: #000; border-radius: 12px; }
+.device-btn { position: absolute; width: 3px; background: #2a302d; border-radius: 2px; }
+.device-btn-a { left: -3px; top: 17%; height: 24px; }
+.device-btn-b { left: -3px; top: 25%; height: 44px; }
+.device-btn-c { left: -3px; top: 33%; height: 44px; }
+.device-btn-d { right: -3px; top: 28%; height: 66px; }
+
+/* Plain text links on the landing page use the orange accent */
+[data-page="home"] main p a:not(.button), [data-page="home"] main .section-head > a { color: var(--orange-text); text-decoration: underline; text-underline-offset: 3px; }
+[data-page="home"] main p a:not(.button):hover, [data-page="home"] main .section-head > a:hover { color: #7a3500; text-decoration-thickness: 2px; }
+[data-page="home"] main p a:not(.button):focus-visible, [data-page="home"] main .section-head > a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; border-radius: 3px; }

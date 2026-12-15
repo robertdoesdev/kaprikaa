@@ -1,0 +1,49 @@
+@font-face { font-family: "DM Sans"; src: url("../fonts/DMSans.ttf") format("truetype"); font-weight: 100 1000; font-display: swap; }
+
+:root {
+  --ink: #1b2a21;
+  --muted: #55655b;
+  --brand: #1a7a3e;
+  --brand-dark: #115c2d;
+  --brand-soft: #e5f3e9;
+  --orange: #f58220;
+  --orange-dark: #d96a0a;
+  --orange-soft: #fff0e0;
+  --orange-text: #a84a00;
+  --leaf: var(--brand);
+  --leaf-soft: var(--brand-soft);
+  --gold: #f9b24a;
+  --sand: #f3f8f2;
+  --line: #dbe6dd;
+  --white: #ffffff;
+  --forest: #0f3d25;
+  --radius: 14px;
+  --radius-small: 10px;
+  --shadow: 0 10px 30px rgba(15, 61, 37, 0.12);
+  --wrap: 1140px;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font-family: "DM Sans", system-ui, sans-serif; font-size: 1rem; line-height: 1.55; color: var(--ink); background: var(--white); overflow-wrap: break-word; }
+body.no-scroll { overflow: hidden; }
+img { max-width: 100%; display: block; }
+h1, h2, h3 { line-height: 1.18; letter-spacing: -0.015em; margin: 0 0 0.6rem; font-weight: 700; }
+h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); }
+h2 { font-size: clamp(1.45rem, 2.6vw, 2rem); }
+h3 { font-size: 1.1rem; }
+h2:focus { outline: none; }
+p { margin: 0 0 0.8rem; }
+a { color: var(--brand-dark); text-underline-offset: 3px; }
+:focus-visible { outline: 3px solid #1769c2; outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 1rem; top: -5rem; background: var(--ink); color: var(--white); padding: 0.7rem 1rem; z-index: 60; }
+.skip:focus { top: 0.5rem; }
+.wrap { width: min(var(--wrap), 100% - 2.5rem); margin-inline: auto; }
+.narrow { max-width: 720px; }
+.icon { width: 1.2em; height: 1.2em; flex: none; vertical-align: -0.2em; }
+.muted, .hint { color: var(--muted); }
+.hint { font-size: 0.875rem; margin: 0 0 0.4rem; }
+.eyebrow { color: var(--brand); font-weight: 700; margin-bottom: 0.5rem; }
+.lead { font-size: 1.15rem; color: var(--muted); max-width: 62ch; }
